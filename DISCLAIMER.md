@@ -14,6 +14,6 @@ It also drives motors and runs on lithium-polymer batteries. If you build from
 it, read [`docs/safety.md`](docs/safety.md) first: LiPo mishandling is a fire
 risk, not a theoretical one.
 
-The MIT licence in [`LICENSE`](LICENSE) already disclaims all warranties and
+The MITNC-1.0 licence in [`LICENSE`](LICENSE) already disclaims all warranties and
 liability. This file restates the point in plain language because the subject
 matter warrants it.
