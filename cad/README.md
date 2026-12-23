@@ -1,4 +1,4 @@
-# cad/ — mechanical parts
+# cad/ - mechanical parts
 
 - magazine: vertical gravity tube (~1.3x candy) + single-pocket rotating disk escapement (MG90S).
   Iterate the DISK POCKET, not the whole print. 50-cycle jam test Day 5 (>= 9/10 per dispense).

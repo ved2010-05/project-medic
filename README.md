@@ -5,7 +5,7 @@
 > This is a **student robotics prototype**. It carries **candy** as a stand-in
 > payload. It has not been validated, certified, or reviewed by anyone, and it
 > must never be used to handle, store, transport, or dispense real
-> pharmaceuticals — or anything a person would ingest on the basis of it
+> pharmaceuticals - or anything a person would ingest on the basis of it
 > having been delivered "correctly".
 >
 > The hospital framing is a **design exercise**: it exists to make the
@@ -14,26 +14,26 @@
 > was designed to a medical-device standard.
 >
 > It also drives motors and runs on lithium-polymer batteries. If you build
-> from it, read [`docs/safety.md`](docs/safety.md) first — LiPo mishandling is
+> from it, read [`docs/safety.md`](docs/safety.md) first - LiPo mishandling is
 > a fire risk, not a theoretical one.
 
-**A human-supervised hospital delivery robot that navigates by looking at printed squares — and writes down everything it does.**
+**A human-supervised hospital delivery robot that navigates by looking at printed squares - and writes down everything it does.**
 
 MEDIC carries a payload from a pharmacy bench to a ward bench, homing on printed
 ArUco markers one at a time, and logs every event to a dashboard. It is a
 student competition prototype built on a hard constraint: *no wheel encoders, no
 LIDAR, no SLAM.*
 
-> The robot never decides — it detects, verifies, and alerts. Humans decide.
+> The robot never decides - it detects, verifies, and alerts. Humans decide.
 
-The payload is **candy**. Never medication — not in the hardware, not in the
+The payload is **candy**. Never medication - not in the hardware, not in the
 code, not in the seed data.
 
 ---
 
 ## The loop it is built around
 
-1. Operator dispatches a delivery from the dashboard — patient, destination, count.
+1. Operator dispatches a delivery from the dashboard - patient, destination, count.
 2. The dashboard plans a route across a marker map the robot learned by driving around.
 3. The robot homes on each marker in turn, camera correcting its heading every frame.
 4. On arrival it **confirms the marker it docked on is the destination the task named**, then dispenses exactly the requested count.
@@ -52,7 +52,7 @@ dashboard UI    --HTTP--  "where to go"    --USB--   "how to move"
                           may crash                    must not crash
 ```
 
-**The Pi plans. The ESP32 moves and enforces safety — and the ESP32 always wins.**
+**The Pi plans. The ESP32 moves and enforces safety - and the ESP32 always wins.**
 
 That split is the most important decision in the project. Python on Linux is
 convenient but not punctual: the OS can pause it, the garbage collector can
@@ -68,7 +68,7 @@ The consequence worth stating plainly: **the Pi is allowed to die.** If Python
 crashes or Wi-Fi drops, the ESP32 notices the silence and stops the robot within
 two seconds, on its own.
 
-The two halves speak newline-delimited JSON over USB serial — chosen because you
+The two halves speak newline-delimited JSON over USB serial - chosen because you
 can debug it with your eyes:
 
 ```json
@@ -89,8 +89,8 @@ extracts exactly two measurements:
 
 | Measurement | Used for |
 |---|---|
-| **Horizontal pixel offset** of the marker's centre | Heading error — right of centre means steer right |
-| **Apparent width** in pixels | Distance — wider is closer; at 150 px it has arrived |
+| **Horizontal pixel offset** of the marker's centre | Heading error - right of centre means steer right |
+| **Apparent width** in pixels | Distance - wider is closer; at 150 px it has arrived |
 
 No camera calibration, no lens distortion model, no 3D pose estimation, no
 coordinate frames. Full `solvePnP` pose was available and deliberately not used:
@@ -116,7 +116,7 @@ of any kind. That single absence shapes more of the design than anything else:
 | Position estimate | None. It knows only "I can see marker 15" |
 
 Everything blind is bounded by wall-clock time. That is fine while a marker is
-visible and fragile in the gaps between them — which makes **marker density**
+visible and fragile in the gaps between them - which makes **marker density**
 the reliability dial, and the thing worth spending effort on.
 
 Losing a marker follows a strict escalation that never ends in wandering:
@@ -136,7 +136,7 @@ Full reasoning in [`docs/no-encoder-nav.md`](docs/no-encoder-nav.md).
 
 Markers alone say "drive at that square". They do not say that the pharmacy
 connects to Room 4C through the corridor. So the robot builds a **topological
-graph** — nodes and links, no coordinates, no walls, no occupancy grid:
+graph** - nodes and links, no coordinates, no walls, no occupancy grid:
 
 ```
 10 -- 15 -- 20          10 -> 23?
@@ -144,7 +144,7 @@ graph** — nodes and links, no coordinates, no walls, no occupancy grid:
        22 -- 23         10 -> 15 -> 22 -> 23   (3 hops)
 ```
 
-An edge means *"standing at one, the robot could see the other"* — a good proxy
+An edge means *"standing at one, the robot could see the other"* - a good proxy
 for "it can drive between them", and something it can observe for itself rather
 than be told. Because co-visibility is only a proxy (you can see a marker across
 a railing you cannot drive through), **an edge is not trusted until it has been
@@ -152,11 +152,11 @@ observed three separate times.**
 
 Two ways to build it:
 
-- **Teach mode** — you drive or carry the robot; it records links and asks you to name each marker.
-- **Autonomous mapping** — drive to a marker, stop, spin a full turn recording everything visible from there, drive to the first unvisited one, repeat.
+- **Teach mode** - you drive or carry the robot; it records links and asks you to name each marker.
+- **Autonomous mapping** - drive to a marker, stop, spin a full turn recording everything visible from there, drive to the first unvisited one, repeat.
 
 The spin matters: standing still you usually see one marker; turn around and
-others appear. It rotates in **short bursts with pauses**, not smoothly — see
+others appear. It rotates in **short bursts with pauses**, not smoothly - see
 the measurement below for why.
 
 ---
@@ -176,7 +176,7 @@ Numbers taken from the actual hardware, not a datasheet:
 
 The fourth row is the one worth pointing at. While searching for a lost marker
 the robot would have rotated too fast for its own camera to resolve anything,
-then reported "marker lost" — a failure that looks like a detection bug and is
+then reported "marker lost" - a failure that looks like a detection bug and is
 really a lighting problem. It surfaced by measuring the smear threshold
 directly rather than by guessing at it.
 
@@ -197,7 +197,7 @@ silently lose a unit.
 That is by construction: a unit is counted only when the escapement disk returns
 to home, never when it sets off. So the number in the audit log is the number
 that actually landed. A system that admits a short count is worth more than one
-that always says OK — especially one pretending to move medication.
+that always says OK - especially one pretending to move medication.
 
 ---
 
@@ -217,14 +217,14 @@ Two details that took thought:
 
 **The obstacle switch is compile-time, not a command.** Disabling obstacle
 detection requires editing `config.h` and reflashing. It is deliberately not
-something the Pi can request over serial — otherwise a dashboard bug or a
+something the Pi can request over serial - otherwise a dashboard bug or a
 malformed packet could disable the robot's brakes remotely, which would put the
 Pi in the safety path.
 
 **Absent hardware reports as absent, never as fine.** When the ultrasonic was
 first switched off, the firmware kept emitting `{"d":-1.0,"blocked":false}`
 several times a second. On a dashboard that reads as *a working sensor seeing a
-clear path* — the most dangerous message it could send. It now emits nothing
+clear path* - the most dangerous message it could send. It now emits nothing
 about obstacles, plus an explicit warning every ten seconds. Silence is honest.
 
 ---
@@ -266,7 +266,7 @@ failure mode the project is built to avoid.
 
 That last row deserves the honesty. The original design refused to release a
 payload until a staff badge *and* a patient wristband both matched the dispatched
-task — wrong patient meant refusal, a red audit event, and a buzzer. When the
+task - wrong patient meant refusal, a red audit event, and a buzzer. When the
 RFID reader came out of the build, that check went with it, and with it two
 scored requirements and the most interesting thing the robot did. The
 fail-closed *structure* survives in the firmware; the input to it does not.
@@ -297,7 +297,7 @@ each decision.
 
 ## Running it
 
-**Print the markers** — from the canonical generator only. A rescaled marker
+**Print the markers** - from the canonical generator only. A rescaled marker
 still *looks* right and detects badly at range, which then gets blamed on the
 software.
 
@@ -322,7 +322,7 @@ sudo systemctl stop medic-nav
 .venv/bin/python -m medic.nav --teach
 ```
 
-**Flash the firmware** — open `firmware/arduino/medic_fw/medic_fw.ino`, board
+**Flash the firmware** - open `firmware/arduino/medic_fw/medic_fw.ino`, board
 "ESP32 Dev Module", upload speed 115200.
 
 ---
@@ -341,19 +341,19 @@ sudo systemctl stop medic-nav
 Restating this at the end because the framing invites the wrong reading:
 
 - **Not a medical device.** No regulatory review, no clinical validation, no testing against any standard. The word "medication" appears in this repo only to describe what the candy is *pretending* to be.
-- **Not a safety-critical system.** The safety architecture here is a design exercise in where reflexes should live. Real safety-critical work needs hazard analysis, redundancy, and formal verification — none of which this has.
+- **Not a safety-critical system.** The safety architecture here is a design exercise in where reflexes should live. Real safety-critical work needs hazard analysis, redundancy, and formal verification - none of which this has.
 - **Not deployable.** It navigates a room with printed paper markers under supervision. It has no concept of people, doors, lifts, or anything else in a real building.
 - **Not medical advice.** Nothing in this repository is guidance about medication, dosing, storage, or handling.
 
-If you are here for the engineering — the two-brain split, calibration-free
-visual homing, or designing around a missing sensor — that all transfers. The
+If you are here for the engineering - the two-brain split, calibration-free
+visual homing, or designing around a missing sensor - that all transfers. The
 hospital story does not.
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The MIT warranty disclaimer applies in full: this
+MIT - see [LICENSE](LICENSE). The MIT warranty disclaimer applies in full: this
 is provided as is, with no fitness for any particular purpose.
 
 The "not a medical device" notice is stated separately in
