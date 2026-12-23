@@ -353,7 +353,7 @@ hospital story does not.
 
 ## License
 
-[MITNC-1.0](https://mitnoclaude.org/) (MIT + No Claude) - see [LICENSE](LICENSE).
+No AI Companies, No AI Training License 1.0 (based on MIT) - see [LICENSE](LICENSE).
 Its warranty disclaimer applies in full: this is provided as is, with no fitness for any particular purpose.
 
 The "not a medical device" notice is stated separately in
